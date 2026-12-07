@@ -1,0 +1,59 @@
+{
+  "title": "WSLでVSCodeを立ち上げるまで ~2025年版~",
+  "closed": true,
+  "archived": false,
+  "created_at": "2025-10-19",
+  "comments": [
+    {
+      "author": "taruroma",
+      "created_at": "2025-10-19",
+      "body_markdown": "Codex をちゃんと使いたいため、WSLを使ってみることにする。\n\n"
+    },
+    {
+      "author": "taruroma",
+      "created_at": "2025-10-19",
+      "body_markdown": "`wsl --install`をターミナルで叩いてみる。\n```powershell\nwsl --install\nWSL2 は、現在のマシン構成ではサポートされていません。\n\"仮想マシン プラットフォーム\" オプション コンポーネントを有効にし、BIOS で仮想化が有効になっていることを確認してください\n```"
+    },
+    {
+      "author": "taruroma",
+      "created_at": "2025-10-19",
+      "body_markdown": "調べてみる。\nhttps://tenshoku.mynavi.jp/engineer/guide/articles/Y0oYbBEAADssjiX9\nどうやら、コントロールパネルから仮想環境用のオプション機能をインストールする必要があるらしい。\n1. コントロールパネル\n2. プログラムのアンイストール\n3. Windowsの機能の有効化または無効化\n4. 以下のチェックボックスをオンにする\n- Veritual Machine Platform\n- Linux用Windowsサブシステム\n- Windowsハイパーバイザー プラットフォーム\nもう一度インストールしてみる。\n```powershell\nwsl --install\nWSL2 は、現在のマシン構成ではサポートされていません。\n\"仮想マシン プラットフォーム\" オプション コンポーネントを有効にし、BIOS で仮想化が有効になっていることを確認してください\n```\nダメだ。"
+    },
+    {
+      "author": "taruroma",
+      "created_at": "2025-10-19",
+      "body_markdown": "更に調べる。\nhttps://github.com/microsoft/WSL/issues/10076\n**BIOS で仮想化が有効になっていること**を見逃していた。\nMSIのマザボなので以下を参考にSVMを有効化する。\nhttps://jp.ldplayer.net/blog/93.html\nうまくいった。\nただ、デフォルトでUbuntuがインストールされていなかったのでインストールする。\n```powershell\nwsl.exe --install Ubuntu\n```\nUbuntuがインストールされ、usernameとpasswordの入力画面が映る。\npasswordを入力しても表示されないがうまくいったみたい。\n",
+      "body_updated_at": "2025-10-19"
+    },
+    {
+      "author": "taruroma",
+      "created_at": "2025-10-19",
+      "body_markdown": "さて、Linuxとやらを見せてもらおう！と意気込んだはいいものの、terminalで`wsl`と叩いて表示されたのは色が変わったコマンドだけ...\nこれで終わりみたい...なんだか拍子抜け"
+    },
+    {
+      "author": "taruroma",
+      "created_at": "2025-10-19",
+      "body_markdown": "気を取り直しvscodeをwsl環境で立ち上げてみる。\nhttps://zenn.dev/s_ryuuki/articles/4b9631674adea4\nMicrosoftの拡張機能**Dev Containers**をインストールする。\n特に変化なし。\n![](https://storage.googleapis.com/zenn-user-upload/a9db67140174-20251019.png)\nアビリティバーを右クリックすると**リモートエクスプローラー**があったので有効化する。\nWSL TARGETSのフォルダマークをクリックする。\n![](https://storage.googleapis.com/zenn-user-upload/418c9d48aae4-20251019.png)\n来た。\n![](https://storage.googleapis.com/zenn-user-upload/5a1267e22a30-20251019.png)"
+    },
+    {
+      "author": "taruroma",
+      "created_at": "2025-10-19",
+      "body_markdown": "開発中のプロジェクトファイルを開いてみる。\n![](https://storage.googleapis.com/zenn-user-upload/3a955cd07fd3-20251019.png)\nどうやら、WSLのホームディレクトリに置いたほうが何かと都合がいいらしい。\n## 利点\n| 項目      | /mnt/c        | /home |\n| ------- | ------------- | ----- |\n| 速度      | 遅い            | 速い    |\n| 権限      | 不安定           | 正常    |\n| Git     | 改行・パーミッション崩れる | 問題なし  |\n| Docker等 | 面倒            | スムーズ  |\n要するに、Linux仕様の挙動でシステムが操作できるようになるってことらしい。\n`/mnt/c`におくと、wslからwindowsファイルシステムを操作することになるみたい。\nでも今回はLinux環境で開発することがメインなので、GitHubからリポジトリをクローンすることにした。\n"
+    },
+    {
+      "author": "taruroma",
+      "created_at": "2025-10-19",
+      "body_markdown": "```bash\ncd ~\nmkdir development\ncd development\ngit clone https://github.com/CodingRajaF/Auto-Tab-Cleaner.git\n```\nこれでクローン完了\n次にVSCodeのワークスペースを開く。\n`Ctrl + Shift + P`でコマンドパレットを開いて`open folder`で`/home/<username>/development/Auto-Tab-Cleaner`を選択する。\n![](https://storage.googleapis.com/zenn-user-upload/f83b0caa221b-20251019.png)\nちゃんと立ち上がりました。"
+    },
+    {
+      "author": "taruroma",
+      "created_at": "2025-10-19",
+      "body_markdown": "そしてどきどきのCodex\n![](https://storage.googleapis.com/zenn-user-upload/66fdb5bcce5d-20251019.png)\nWindows11環境で試したときと違い、ファイルを開くときのApproveもエラーも発生せずスムーズに進めてくれました。\nということで今回の目的は達成です。\n今後はWSLで開発するぞ！"
+    },
+    {
+      "author": "taruroma",
+      "created_at": "2025-11-07",
+      "body_markdown": "## VSCodeで改めてLinuxに接続する方法\n下記画像の矢印（`現在のウィンドウで接続する`）をクリックする。\n![](https://storage.googleapis.com/zenn-user-upload/8095c3abddde-20251107.png)"
+    }
+  ]
+}

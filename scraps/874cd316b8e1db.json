@@ -1,0 +1,19 @@
+{
+  "title": "GitHub Copilot with VSCodeのあれこれ",
+  "closed": false,
+  "archived": false,
+  "created_at": "2025-10-04",
+  "comments": [
+    {
+      "author": "taruroma",
+      "created_at": "2025-10-04",
+      "body_markdown": "# Pull Request レビューを日本語にする方法\n`.github/pull_request_template.md`に**日本語で記述する旨**を記入する"
+    },
+    {
+      "author": "taruroma",
+      "created_at": "2025-10-04",
+      "body_markdown": "# カスタムスラッシュコマンドを登録する方法\n## 目的\n- 特定のプロンプトをスラッシュコマンドで呼び出したい\n\n## 作成方法\n1. コマンドパレット(`Ctrl+Shift+P`)を開く\n2. **新しいプロンプトファイル...**を選択する\n3. **.github\\prompt** or **ユーザーデータフォルダ**を選ぶ\n**.github\\prompt** : リポジトリルートに作成される\n**ユーザーデータフォルダ** : ~/AppData/Roaming/Code/User/prompts/に作成される\n\n## 使い方\n- Chat欄で、**/ファイル名**",
+      "body_updated_at": "2025-10-04"
+    }
+  ]
+}

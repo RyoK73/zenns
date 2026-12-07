@@ -1,0 +1,65 @@
+{
+  "title": "GASでGmailテンプレートのパワーアップ版を作る",
+  "closed": false,
+  "archived": false,
+  "created_at": "2026-01-04",
+  "comments": [
+    {
+      "author": "taruroma",
+      "created_at": "2026-01-04",
+      "body_markdown": "# Google SpreadSheet イベント処理の仕組み\nGASのトリガーには2種類あります。\n- シンプルトリガー：イメージとしてはVBA\n- インストール型\n## 1.シンプルトリガー\n### 要約\n- GASであらかじめ定義されたイベント関数を定義する。\n> GAS「特定の名前の関数があれば、イベント発生時に勝手に呼び出す」\n### `e` は誰が渡してる？\n- 自分で呼び出すとき → `e` は存在しない\n- イベント経由 → Googleが勝手に渡す\n:::message alert\n**`e` が定義されてないとエラー**\n```js\n    onEdit();\n    //正しくは\n    onEdit(e);\n```\n:::\n### コード例\n```js\nfunction onEdit(e) {\n    //ここに処理を書く\n}\n```",
+      "body_updated_at": "2026-01-04"
+    },
+    {
+      "author": "taruroma",
+      "created_at": "2026-01-04",
+      "body_markdown": ":::details シンプルトリガー一覧\n**スプレッドシート系で使うやつ**\n\n-   `onOpen(e)`  \n    → スプレッドシートを**開いたとき**\n    \n-   `onEdit(e)`  \n    → **セル編集**したとき\n    \n-   `onChange(e)`  \n    → 行追加・削除、シート追加などの**構造変更**\n    \n\n**フォーム系**\n\n-   `onFormSubmit(e)`  \n    → Google Form **送信時**\n    \n\n**その他（あまり使わない）**\n\n-   `doGet(e)`\n    \n-   `doPost(e)`  \n    → Webアプリ用（HTTPリクエスト）\n:::"
+    },
+    {
+      "author": "taruroma",
+      "created_at": "2026-01-04",
+      "body_markdown": ":::message\nシンプルトリガーの重要ポイント\n**名前は固定**\n- 1文字でも違うと無反応\n`oedit` ← 動かない\n`on_Edit` ← 動かない\n---\n**勝手に実行される**\n- トリガー設定不要\n- ファイルに紐づく\n- 自分で呼び出さない\n---\n**権限が弱い**\n- Gmail送信\n- Driveファイル操作\n- 外部API呼び出し\n> コレがやりたくなったらインストール型に切り替える\n:::"
+    },
+    {
+      "author": "taruroma",
+      "created_at": "2026-01-04",
+      "body_markdown": "### おすすめの記述方法\n```js\n//イベント関数\nfunction onEdit(e) {\n    //必要情報を取得する\n    hoge(info)  \n}\n\n//本体関数\nfunction hoge(info){\n    //処理内容\n}\n```"
+    },
+    {
+      "author": "taruroma",
+      "created_at": "2026-01-04",
+      "body_markdown": "### 関連ドキュメント\nhttps://developers.google.com/apps-script/guides/triggers?hl=ja\n\nhttps://developers.google.com/apps-script/guides/triggers/installable?hl=ja\n\nhttps://developers.google.com/apps-script/guides/triggers/events?hl=ja"
+    },
+    {
+      "author": "taruroma",
+      "created_at": "2026-01-04",
+      "body_markdown": "## インストール型\n- 開発者が「**このスクリプトに権限挙げます**」と明示承認する仕組みが入る\nそのため、\n- Gmail送信OK\n- Drive操作OK\n- 外部API OK\n### イベントの種類\n- 編集時（On edit）\n- 変更時（On change）\n- 開いたとき（On open）\n- フォーム送信時（On form submit）\n- 時間主導（毎日/毎分）\n:::message\n- シンプルトリガーと同じイベントでも「**インストール型のOn edit**」は別物\n- 関数名が `onEdit` でなくてもOK。好きな関数名を指定できる！\n:::\n\n## すべてインストール型で良いのでは？？\n一見すると**インストール型 > シンプルトリガー**に思えます。\n自分で利用するだけならインストール型が完全に**上位互換**と化します。\nただし、**業務利用・依頼**などノンエンジニアが利用する際は注意が必要です。\n### 1. セットアップコストが発生する\nインストール型は必ず\n- トリガー設定\n- 権限承認\nが入る。\n\n個人利用なら一瞬ですが、他人に配る・共有するスクリプトだと、\n「設定してください」\n「承認してください」\n「なんか警告出ました」\nと説明コストが跳ね上がる。\n### 2. ユーザー体験が鈍ることがある\n- 初回に「このスクリプトは...」警告が発生医\n- 権限許可フロー\n業務で配ると\n「なんか怖いからやめとく...」\nなんてことが発生しがち。\n### なぜシンプルトリガーが存在するのか？\n理由は簡単です。\n> **軽い自動化を、誰でも即使えるようにするため\n- 設定ゼロ\n- 承認ゼロ\n- 即反応"
+    },
+    {
+      "author": "taruroma",
+      "created_at": "2026-01-05",
+      "body_markdown": "# サンプルスクリプト「メールテンプレート管理アプリ」"
+    },
+    {
+      "author": "taruroma",
+      "created_at": "2026-01-05",
+      "body_markdown": "GASのイベント起動時の `Logger.log` は以下から確認できる。\n![](https://storage.googleapis.com/zenn-user-upload/ec2b46144976-20260105.png)",
+      "body_updated_at": "2026-01-07"
+    },
+    {
+      "author": "taruroma",
+      "created_at": "2026-01-07",
+      "body_markdown": "`e` からどう派生していくか。\nこれについては、公式ドキュメントを見たほうが早い。"
+    },
+    {
+      "author": "taruroma",
+      "created_at": "2026-01-07",
+      "body_markdown": "# JSDoc 基本の書き方一覧（汎用）\n\n## 1) 関数コメント（説明・引数・戻り値）\n```js\n/**\n * 説明を書く（1行目は短く、2行目以降で補足）\n * @param {string} name - 引数の説明\n * @param {number} count - 引数の説明\n * @returns {boolean} 戻り値の説明\n */\nfunction foo(name, count) {\n  return true;\n}\n```\n## 2) @param（任意/デフォルト/複数）\n```js\n/**\n * @param {string} name\n * @param {number} [count] - 任意引数\n * @param {number} [count=10] - デフォルト値\n * @param {...string} tags - 可変長引数（rest）\n */\nfunction bar(name, count = 10, ...tags) {}\n```\n## 3) @returns / @return\n```js\n/**\n * @returns {string}\n */\nfunction baz() {\n  return \"ok\";\n}\n```\n## 4) 変数の型付け（@type）\n```js\n/** @type {number} */\nconst n = 1;\n\n/** @type {{id:string, title:string}} */\nconst obj = { id: \"a\", title: \"t\" };\n```\n## 5) 型エイリアス（@typedef）\n```js\n/**\n * @typedef {Object} User\n * @property {string} id\n * @property {string} name\n * @property {number} [age]\n */\n\n/** @type {User} */\nconst user = { id: \"u1\", name: \"Ryoma\" };\n```\n## 6) 配列・オブジェクトの型\n```js\n/** @type {string[]} */\nconst arr = [\"a\", \"b\"];\n\n/** @type {Array<{id:string, name:string}>} */\nconst users = [{ id: \"1\", name: \"A\" }];\n```\n## 7) Union / Nullable\n```js\n/** @type {string|number} */\nlet v = \"x\";\n\n/** @type {string|null} */\nlet maybe = null;\n```\n## 8) 関数型（コールバック）\n```js\n/**\n * @param {(x:number, y:number) => number} fn\n */\nfunction calc(fn) {\n  return fn(1, 2);\n}\n```\n## 9) クラス/メソッド\n```js\n/**\n * ユーティリティ\n */\nclass MyUtil {\n  /**\n   * @param {string} s\n   * @returns {string}\n   */\n  upper(s) {\n    return s.toUpperCase();\n  }\n}\n```\n## 10) @throws（例外）\n```js\n/**\n * @throws {Error}\n */\nfunction must() {\n  throw new Error(\"boom\");\n}\n```\n## 11) @deprecated（非推奨）\n```js\n/**\n * @deprecated 代わりに newFunc を使う\n */\nfunction oldFunc() {}\n```\n## 12) @see（参照）\n```js\n/**\n * @see foo\n */\nfunction qux() {}\n```"
+    },
+    {
+      "author": "taruroma",
+      "created_at": "2026-01-07",
+      "body_markdown": "# GASならではのJSDoc書き方一覧（型補完を出す用）\n\n> ポイント：GASは「GoogleAppsScript 名前空間」を書くと補完が生き返る。\n\n---\n\n## 1) SpreadsheetApp: Range / Sheet / Spreadsheet\n```js\n/**\n * @param {GoogleAppsScript.Spreadsheet.Range} targetRange\n * @returns {GoogleAppsScript.Spreadsheet.Sheet}\n */\nfunction getSheetFromRange(targetRange) {\n  return targetRange.getSheet();\n}\n\n/** @type {GoogleAppsScript.Spreadsheet.Spreadsheet} */\nconst ss = SpreadsheetApp.getActive();\n\n/** @type {GoogleAppsScript.Spreadsheet.Sheet} */\nconst sh = ss.getSheetByName(\"Compose\");\n\n/** @type {GoogleAppsScript.Spreadsheet.Range} */\nconst rg = sh.getRange(\"B2\");\n```\n---\n\n## 2) onEdit(e) の e 型（イベントオブジェクト）\n```js\n/**\n * @param {GoogleAppsScript.Events.SheetsOnEdit} e\n */\nfunction onEdit(e) {\n  const range = e.range;          // Range\n  const value = e.value;          // string | undefined\n  const oldValue = e.oldValue;    // string | undefined\n  const sheet = range.getSheet(); // Sheet\n}\n```\n---\n\n## 3) onOpen(e) の e 型\n```js\n/**\n * @param {GoogleAppsScript.Events.SheetsOnOpen} e\n */\nfunction onOpen(e) {\n  const ui = SpreadsheetApp.getUi();\n  // メニュー追加など\n}\n```\n---\n\n## 4) onFormSubmit(e)（スプレッドシート連携フォーム）\n```js\n/**\n * @param {GoogleAppsScript.Events.SheetsOnFormSubmit} e\n */\nfunction onFormSubmit(e) {\n  const values = e.values; // string[]\n  const range = e.range;   // Range（環境による）\n}\n```\n---\n\n## 5) GmailApp / MailApp / Draft 型\n```js\n/** @type {GoogleAppsScript.Gmail.GmailDraft} */\nlet draft;\n\n/**\n * @returns {GoogleAppsScript.Gmail.GmailDraft}\n */\nfunction createDraft() {\n  // GmailApp.createDraft(...) の戻りを draft に入れる想定\n  return draft;\n}\n```\n---\n\n## 6) DriveApp: File / Folder / Iterator\n```js\n/** @type {GoogleAppsScript.Drive.File} */\nlet file;\n\n/** @type {GoogleAppsScript.Drive.Folder} */\nlet folder;\n\n/** @type {GoogleAppsScript.Drive.FileIterator} */\nlet it;\n```\n---\n\n## 7) PropertiesService: Properties\n```js\n/** @type {GoogleAppsScript.Properties.Properties} */\nconst props = PropertiesService.getScriptProperties();\n```\n---\n\n## 8) UrlFetchApp: HTTPレスポンス\n```js\n/** @type {GoogleAppsScript.URL_Fetch.HTTPResponse} */\nlet res;\n```\n---\n\n## 9) Utilities: Blob\n```js\n/** @type {GoogleAppsScript.Base.Blob} */\nlet blob;\n```\n---\n\n## 10) Logger / console（ログ出し）\n```js\n/**\n * e を覗くときの定番\n * @param {Object} e\n */\nfunction debugEvent(e) {\n  console.log(JSON.stringify(e, null, 2));\n  // Logger.log(JSON.stringify(e, null, 2)); でもOK\n}\n```\n---\n\n## 11) 「ローカルに型を足す」テク（補完を確実に出す）\n```js\nfunction sample(targetRange) {\n  /** @type {GoogleAppsScript.Spreadsheet.Sheet} */\n  const sh = targetRange.getSheet();\n\n  /** @type {GoogleAppsScript.Spreadsheet.Range} */\n  const a1 = sh.getRange(\"A1\");\n}\n```\n---\n\n## 12) 自分のデータ構造を @typedef で固める（GASでも効く）\n```js\n/**\n * @typedef {Object} Template\n * @property {string} id\n * @property {string} subject\n * @property {string} body\n */\n\n/** @type {Template[]} */\nconst templates = [{ id: \"t1\", subject: \"件名\", body: \"本文\" }];\n```"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "今更ながらTypeScriptを学ぶ",
+  "closed": false,
+  "archived": false,
+  "created_at": "2025-10-03",
+  "comments": [
+    {
+      "author": "taruroma",
+      "created_at": "2025-10-03",
+      "body_markdown": "# 変数宣言時の型定義指定\n## 型を明示的に指定する方法\n```ts\nconst 定数: HTMLInputElement | null = document.querySelector(\"#timeout\");\n```\n### 特徴\n- 型を明示的に指定: HTMLInputElement | null を明示的に記述することで、変数の型が一目でわかります。\n- null を考慮: querySelector の戻り値が null になる可能性を型で表現しています。\n- 可読性: 型が明示されているため、他の開発者がコードを読んだときに、変数の型がすぐに理解できます。\n\n## ジェネリクスを使用する方法\n```ts\nconst 定数 = document.querySelector<HTMLInputElement>(\"#timeout\");\n```\n### 特徴\n- ジェネリクスを使用: querySelector に対して型パラメータ（<HTMLInputElement>）を渡すことで、戻り値の型を指定します。\n- 簡潔な記述: 型を変数に明示的に指定する必要がないため、コードが短くなります。\n- null を考慮: この書き方でも戻り値は HTMLInputElement | null になります。\n\n## どちらを選ぶべきか？\n- 明示的な型指定:\n    - 型を明確に示したい場合や、複数の型を扱う場合に適しています。\n    - 例: HTMLInputElement | null のように、null を含む型を明示したい場合。\n- ジェネリクス:\n    - コードを簡潔に書きたい場合に適しています。\n    - querySelector の戻り値の型が明確で、特に説明が不要な場合に便利です。"
+    }
+  ]
+}
