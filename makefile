@@ -26,20 +26,7 @@ view:
 	pnpm zenn preview
 
 list:
-	@{ echo 'slug|emoji|title|type|topics|published'; \
-		for f in articles/*.md; do \
-			[ -e "$$f" ] || continue; \
-			awk -v slug="$$(basename "$$f" .md)" ' \
-				function orDash(x) { return x == "" ? "-" : x } \
-				/^---$$/ { n++; if (n == 2) exit; next } \
-				n == 1 { \
-					key = $$0; sub(/:.*/, "", key); \
-					val = $$0; sub(/^[^:]*: */, "", val); \
-					sub(/ +#.*$$/, "", val); gsub(/"/, "", val); \
-					v[key] = val \
-				} \
-				END { print orDash(slug) "|" orDash(v["emoji"]) "|" orDash(v["title"]) "|" orDash(v["type"]) "|" orDash(v["topics"]) "|" orDash(v["published"]) }' "$$f"; \
-		done; } | column -t -s'|'
+	@node scripts/list-articles.mjs | bat --language=txt --style=plain --wrap=never
 
 help:
 	@node scripts/help.mjs | bat --language=markdown --style=plain --wrap=character

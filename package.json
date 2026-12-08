@@ -20,5 +20,10 @@
   "type": "module",
   "dependencies": {
     "zenn-cli": "^0.5.18"
+  },
+  "devDependencies": {
+    "cli-table3": "^0.6.5",
+    "gray-matter": "^4.0.3",
+    "wrap-ansi": "^10.0.2"
   }
 }
