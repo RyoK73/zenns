@@ -1,4 +1,4 @@
-.PHONY:init article book-log video-log edit view list help
+.PHONY:init article book-log video-log edit upload-clipboard view list help
 
 init:
 	pnpm install
@@ -26,6 +26,9 @@ edit:
 		--preview='bat --color=always --style=plain --language=markdown articles/{1}.md' \
 		| cut -f1); \
 	if [ -n "$$slug" ]; then nvim ./articles/$$slug.md; fi
+
+upload-clipboard:
+	@node scripts/upload-clipboard.mjs
 
 view:
 	xdg-open http://127.0.0.1:8000
