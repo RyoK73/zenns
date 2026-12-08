@@ -41,9 +41,5 @@ list:
 				END { print orDash(slug) "|" orDash(v["emoji"]) "|" orDash(v["title"]) "|" orDash(v["type"]) "|" orDash(v["topics"]) "|" orDash(v["published"]) }' "$$f"; \
 		done; } | column -t -s'|'
 
-HELP_SECTIONS := 書影の版権|動画の引用|Makefile
 help:
-	@awk -v sections='$(HELP_SECTIONS)' ' \
-		BEGIN { n = split(sections, names, "|") } \
-		/^## / { show = 0; heading = substr($$0, 4); for (i = 1; i <= n; i++) if (heading == names[i]) show = 1 } \
-		show' README.md
+	@node scripts/help.mjs | bat --language=markdown --style=plain --wrap=character
