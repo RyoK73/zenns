@@ -7,25 +7,25 @@ article:
 	@slug=$$(openssl rand -hex 7); \
 	cp ./templates/articles.md ./articles/$$slug.md; \
 	echo "./articles/$$slug.md を作成しました"; \
-	nvim ./articles/$$slug.md
+	$$EDITOR ./articles/$$slug.md
 
 book-log:
 	@slug=$$(openssl rand -hex 7); \
 	cp ./templates/books.md ./articles/$$slug.md; \
 	echo "./articles/$$slug.md を作成しました"; \
-	nvim ./articles/$$slug.md
+	$$EDITOR ./articles/$$slug.md
 
 video-log:
 	@slug=$$(openssl rand -hex 7); \
 	cp ./templates/videos.md ./articles/$$slug.md; \
 	echo "./articles/$$slug.md を作成しました"; \
-	nvim ./articles/$$slug.md
+	$$EDITOR ./articles/$$slug.md
 
 edit:
 	@slug=$$(node scripts/list-article-choices.mjs | fzf --delimiter='\t' --with-nth=2 \
 		--preview='bat --color=always --style=plain --language=markdown articles/{1}.md' \
 		| cut -f1); \
-	if [ -n "$$slug" ]; then nvim ./articles/$$slug.md; fi
+	if [ -n "$$slug" ]; then $$EDITOR ./articles/$$slug.md; fi
 
 upload-clipboard:
 	@node scripts/upload-clipboard.mjs
