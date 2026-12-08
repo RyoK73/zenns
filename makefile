@@ -1,4 +1,4 @@
-.PHONY:init article book-log video-log view list help
+.PHONY:init article book-log video-log edit view list help
 
 init:
 	pnpm install
@@ -20,6 +20,12 @@ video-log:
 	cp ./templates/videos.md ./articles/$$slug.md; \
 	echo "./articles/$$slug.md を作成しました"; \
 	nvim ./articles/$$slug.md
+
+edit:
+	@slug=$$(node scripts/list-article-choices.mjs | fzf --delimiter='\t' --with-nth=2 \
+		--preview='bat --color=always --style=plain --language=markdown articles/{1}.md' \
+		| cut -f1); \
+	if [ -n "$$slug" ]; then nvim ./articles/$$slug.md; fi
 
 view:
 	xdg-open http://127.0.0.1:8000
