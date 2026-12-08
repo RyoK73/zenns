@@ -27,7 +27,9 @@ function loadApiKey() {
   }
   const result = ZennApiKeySchema.safeParse(process.env.ZENN_API_KEY);
   if (!result.success) {
-    fail(`${ENV_FILE_PATH} の ZENN_API_KEY が不正です\n${z.prettifyError(result.error)}`);
+    fail(
+      `${ENV_FILE_PATH} の ZENN_API_KEY が不正です\n${z.prettifyError(result.error)}`,
+    );
   }
   return result.data;
 }
@@ -52,7 +54,15 @@ function uploadImage(filePath, apiKey) {
   return new Promise((resolve, reject) => {
     const child = spawn(
       "pnpm",
-      ["zenn", "file", "upload", filePath, "--type", "image", "--confirm-public"],
+      [
+        "zenn",
+        "file",
+        "upload",
+        filePath,
+        "--type",
+        "image",
+        "--confirm-public",
+      ],
       {
         stdio: ["ignore", "pipe", "inherit"],
         env: { ...process.env, ZENN_API_KEY: apiKey },
@@ -65,7 +75,8 @@ function uploadImage(filePath, apiKey) {
     });
     child.on("error", reject);
     child.on("close", (code) => {
-      if (code !== 0) return reject(new Error(`zenn が終了コード ${code} で失敗しました`));
+      if (code !== 0)
+        return reject(new Error(`zenn が終了コード ${code} で失敗しました`));
       const lastLine = stdout.trim().split("\n").at(-1);
       if (!/^https?:\/\//.test(lastLine ?? "")) {
         return reject(new Error("zenn の出力からURLを取得できませんでした"));
@@ -77,10 +88,14 @@ function uploadImage(filePath, apiKey) {
 
 async function writeTextToClipboard(text) {
   await new Promise((resolve, reject) => {
-    const child = spawn("wl-copy", [], { stdio: ["pipe", "ignore", "inherit"] });
+    const child = spawn("wl-copy", [], {
+      stdio: ["pipe", "ignore", "inherit"],
+    });
     child.on("error", reject);
     child.on("close", (code) =>
-      code === 0 ? resolve() : reject(new Error(`wl-copy が終了コード ${code} で失敗しました`)),
+      code === 0
+        ? resolve()
+        : reject(new Error(`wl-copy が終了コード ${code} で失敗しました`)),
     );
     child.stdin.end(text);
   });
