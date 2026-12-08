@@ -101,7 +101,6 @@ AURのページは[こちらから](https://aur.archlinux.org/packages/openwhisp
 ただし、この機能はリアルタイム変換に対応しているモデルでないと使えないため、注意が必要です。 現在使っているWhisperは残念ながら使えませんでした。
 もう一方のopenAIのGPT Transcribeは使えたので、試してみる価値ありです。
 
-
 ### 使用モデルを選べる
 
 PCの性能に余裕がある方は、ローカルのLLMで使うこともできます。
@@ -118,6 +117,7 @@ APIを登録するだけで使えますし、モデルもいろいろ選べま�
 オープンソースなので、もちろんローカルでも利用できます。
 
 ### ローカルモデルについて
+
 OpenWhisprにはローカルモデルの利用方法がいくつか用意されていて、私も試してみました。
 ただ、API経由に比べるとやっぱり動作が重くて、文字起こしに時間がかかるのが目立ちました。
 なので、極端に使いすぎることがないのであれば、APIで音声を文字にする方法の方が、ストレスなく使えるかなと思います。
@@ -158,10 +158,10 @@ Claude.aiやClaude Codeのボイス入力と同じように、フィラーが取
 
 GPT Transcribeのほうが料金面・パフォーマンス面でWhisperより好条件なのですが、会話にときどきノイズがまじるので手放しではおすすめできません。
 
-| モデル                                                                                         | 価格                                                   | パフォーマンス | スピード |
-| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------------- | -------- |
-| [Whisper](https://developers.openai.com/api/docs/models/whisper-1)                             | $0.006 (0.95円) /分                                     | 〇〇           | 〇〇〇   |
-| [GPT Transcribe](https://developers.openai.com/api/docs/models/gpt-transcribe)                 | $0.0045 (0.71円) /分                                    | 〇〇〇〇〇     | 〇〇〇   |
+| モデル                                                                                         | 価格                                                     | パフォーマンス | スピード |
+| ---------------------------------------------------------------------------------------------- | -------------------------------------------------------- | -------------- | -------- |
+| [Whisper](https://developers.openai.com/api/docs/models/whisper-1)                             | $0.006 (0.95円) /分                                      | 〇〇           | 〇〇〇   |
+| [GPT Transcribe](https://developers.openai.com/api/docs/models/gpt-transcribe)                 | $0.0045 (0.71円) /分                                     | 〇〇〇〇〇     | 〇〇〇   |
 | [GPT-4o Mini Transcribe](https://developers.openai.com/api/docs/models/gpt-4o-mini-transcribe) | Input: $1.25 (197.75円), Output: $5 (741円) /1Mトークン  | 〇〇〇         | 〇〇〇〇 |
 | [GPT-4o Transcribe](https://developers.openai.com/api/docs/models/gpt-4o-transcribe)           | Input: $2.5 (395.5円), Output: $10 (1,582円) /1Mトークン | 〇〇〇〇       | 〇〇〇   |
 

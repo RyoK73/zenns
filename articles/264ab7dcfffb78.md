@@ -323,4 +323,3 @@ published: false
 | 第3層 | ネットワーク層       | IP, ICMP        |
 | 第2層 | データリンク層       | Ethernet        |
 | 第1層 | 物理層               | ケーブル        |
-
