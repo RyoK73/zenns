@@ -1,4 +1,4 @@
-.PHONY:init article book-log video-log edit upload-clipboard view list help
+.PHONY:init article book-log video-log edit upload-clipboard view format-article list help
 
 init:
 	pnpm install
@@ -29,6 +29,9 @@ edit:
 
 upload-clipboard:
 	@node scripts/upload-clipboard.mjs
+
+format-article:
+	pnpm prettier -w articles
 
 view:
 	xdg-open http://127.0.0.1:8000
