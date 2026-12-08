@@ -1,10 +1,7 @@
-import { readdir, readFile } from "node:fs/promises";
-import { basename } from "node:path";
 import Table from "cli-table3";
-import matter from "gray-matter";
 import wrapAnsi from "wrap-ansi";
+import { readSortedArticleRows } from "./articles.mjs";
 
-const ARTICLES_DIR = "articles";
 const DEFAULT_TERMINAL_WIDTH = 120;
 const MINIMUM_WRAPPING_COLUMNS_TOTAL_WIDTH = 30;
 const TITLE_SHARE_OF_WRAPPING_COLUMNS = 0.6;
@@ -18,31 +15,6 @@ const NON_WRAPPING_COLUMN_WIDTHS_WITH_PADDING = {
 };
 const TABLE_COLUMN_COUNT = 6;
 const VERTICAL_BORDER_COUNT = TABLE_COLUMN_COUNT + 1;
-
-async function readArticleTableRow(fileName) {
-  const text = await readFile(`${ARTICLES_DIR}/${fileName}`, "utf8");
-  const { data } = matter(text);
-  return {
-    slug: basename(fileName, ".md"),
-    title: data.title || "-",
-    type: data.type ?? "-",
-    topics: (data.topics ?? []).join(", ") || "-",
-    published: data.published ?? "-",
-    publishedAt: data.published_at ?? "-",
-  };
-}
-
-function compareDescending(left, right) {
-  return Number(left < right) - Number(left > right);
-}
-
-function compareRowsForDisplay(leftRow, rightRow) {
-  return (
-    compareDescending(leftRow.published === true, rightRow.published === true) ||
-    compareDescending(leftRow.type === "tech", rightRow.type === "tech") ||
-    compareDescending(leftRow.publishedAt, rightRow.publishedAt)
-  );
-}
 
 function detectTerminalWidthEvenWhenPiped() {
   return (
@@ -61,12 +33,7 @@ function wrapTextByDisplayWidth(text, columnWidthWithPadding) {
   );
 }
 
-const fileNames = (await readdir(ARTICLES_DIR)).filter((name) =>
-  name.endsWith(".md"),
-);
-const rows = (await Promise.all(fileNames.map(readArticleTableRow))).sort(
-  compareRowsForDisplay,
-);
+const rows = await readSortedArticleRows();
 
 const NON_WRAPPING_COLUMNS_TOTAL_WIDTH = Object.values(
   NON_WRAPPING_COLUMN_WIDTHS_WITH_PADDING,
