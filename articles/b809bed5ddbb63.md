@@ -1,7 +1,8 @@
 ---
 title: "タブ自動削除の拡張機能を作ってみた。"
 emoji: "💡"
-topics: []
+type: "tech"
+topics: ["note"]
 published: false
 ---
 

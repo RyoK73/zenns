@@ -1,7 +1,8 @@
 ---
 title: "基本情報技術者試験｜略称・頭文字まとめ"
 emoji: "🐙"
-topics: []
+type: "tech"
+topics: ["note"]
 published: false
 ---
 
