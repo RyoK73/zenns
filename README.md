@@ -1,5 +1,7 @@
 # Zenns
 
+[Zenn ダッシュボード](https://zenn.dev/dashboard)
+
 Zennの記事を管理するリポジトリです。
 次のカテゴリを管理しています。
 
